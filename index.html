@@ -754,7 +754,7 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script type="application/json" id="seed">{
- "at": 1797539278431,
+ "at": 1797539609949,
  "cols": {
   "alumnos": [
    {
@@ -5310,7 +5310,8 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
     if (!ov){ ov = document.createElement('div'); ov.className = 'overlay'; ov.id = 'modInst'; ov.hidden = true; ov.style.zIndex = '9999';
       ov.innerHTML = '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="insttit"><h3 id="insttit">Instalar Team Greco</h3><ol id="instol" style="margin:0 0 12px 18px;padding:0;line-height:1.6"></ol><div class="grow"><button type="button" class="btn" id="instok" style="margin-left:auto">Entendido</button></div></div>';
       document.body.appendChild(ov); ov.addEventListener('click', function(e){ if (e.target === ov) ov.hidden = true; }); document.getElementById('instok').addEventListener('click', function(){ ov.hidden = true; }); }
-    var L = INST ? ['Abrí <b>Team Greco</b> desde su ícono en la pantalla de inicio o en tus apps.'] : ios ? ['Abrí esta página en <b>Safari</b>.', 'Tocá el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).', 'Elegí <b>Añadir a pantalla de inicio</b> y confirmá con <b>Añadir</b>.'] : ['Tocá el menú <b>⋮</b> de tu navegador (arriba a la derecha).', 'Elegí <b>Instalar app</b> o <b>Añadir a la pantalla de inicio</b>.', 'Confirmá y listo: te queda el ícono de Team Greco en el celular.'];
+    var android = /android/i.test(navigator.userAgent), desk = !ios && !android;
+    var L = INST ? [desk ? 'Abrí <b>Team Greco</b> desde el acceso directo de tu escritorio, el menú Inicio o el Launcher de apps de Chrome.' : 'Abrí <b>Team Greco</b> desde su ícono en la pantalla de inicio o en tus apps.'] : desk ? ['En <b>Chrome</b> o <b>Edge</b>, buscá el ícono de instalar (una pantalla con una flecha) al final de la barra de direcciones y tocalo.', 'Si no lo ves: menú <b>⋮</b> → <b>Transmitir, guardar y compartir</b> → <b>Instalar Team Greco</b> (en Edge: <b>Aplicaciones</b> → <b>Instalar este sitio como aplicación</b>).', 'Confirmá y se abre como una app con su propia ventana. En Safari o Firefox de compu no se puede instalar.'] : ios ? ['Abrí esta página en <b>Safari</b>.', 'Tocá el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).', 'Elegí <b>Añadir a pantalla de inicio</b> y confirmá con <b>Añadir</b>.'] : ['Tocá el menú <b>⋮</b> de tu navegador (arriba a la derecha).', 'Elegí <b>Instalar app</b> o <b>Añadir a la pantalla de inicio</b>.', 'Confirmá y listo: te queda el ícono de Team Greco en el celular.'];
     document.getElementById('instol').innerHTML = L.map(function(x){ return '<li>' + x + '</li>'; }).join(''); document.getElementById('insttit').textContent = INST ? 'Team Greco ya está instalada' : 'Instalar Team Greco'; ov.hidden = false;
   }
   function abrir(){
