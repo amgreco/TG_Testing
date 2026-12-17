@@ -754,7 +754,7 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script type="application/json" id="seed">{
- "at": 1797538942868,
+ "at": 1797539278431,
  "cols": {
   "alumnos": [
    {
@@ -5312,10 +5312,24 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
       document.body.appendChild(ov); ov.addEventListener('click', function(e){ if (e.target === ov) ov.hidden = true; }); document.getElementById('instok').addEventListener('click', function(){ ov.hidden = true; }); }
     var L = INST ? ['Abrí <b>Team Greco</b> desde su ícono en la pantalla de inicio o en tus apps.'] : ios ? ['Abrí esta página en <b>Safari</b>.', 'Tocá el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).', 'Elegí <b>Añadir a pantalla de inicio</b> y confirmá con <b>Añadir</b>.'] : ['Tocá el menú <b>⋮</b> de tu navegador (arriba a la derecha).', 'Elegí <b>Instalar app</b> o <b>Añadir a la pantalla de inicio</b>.', 'Confirmá y listo: te queda el ícono de Team Greco en el celular.'];
     document.getElementById('instol').innerHTML = L.map(function(x){ return '<li>' + x + '</li>'; }).join(''); document.getElementById('insttit').textContent = INST ? 'Team Greco ya está instalada' : 'Instalar Team Greco'; ov.hidden = false;
-    var dg = document.getElementById('instdg'); if (!dg){ dg = document.createElement('p'); dg.id = 'instdg'; dg.style.cssText = 'font-size:12px;opacity:.7;margin:0 0 10px'; document.getElementById('instol').parentNode.insertBefore(dg, document.getElementById('instol').nextSibling); }
-    dg.textContent = '';
-    if (!ios){ var lk = document.querySelector('link[rel=manifest]'), mh = lk ? lk.getAttribute('href') : '', reg = 'serviceWorker' in navigator ? navigator.serviceWorker.getRegistration().catch(function(){ return null; }) : Promise.resolve(null);
-      reg.then(function(r){ dg.textContent = 'Diagnóstico: manifest ' + (mh && mh.indexOf('blob:') !== 0 ? 'ok' : 'NO encontrado') + ' · service worker ' + (r ? (r.active ? 'activo' : 'instalándose') : 'NO registrado') + ' · aviso del navegador ' + (dp ? 'recibido' : 'todavía no') + ' · ' + location.protocol + '//' + location.host + location.pathname; if (!dp) dg.textContent += ' · Si ya instalaste la app antes, Chrome no la ofrece de nuevo: abrila desde su ícono en la pantalla de inicio.'; }); try{ if (navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then(function(a){ if (a && a.length){ var t = document.getElementById('insttit'); if (t) t.textContent = 'Team Greco ya está instalada'; document.getElementById('instol').innerHTML = '<li>Abrila desde el <b>ícono de Team Greco</b> en tu pantalla de inicio o en tus apps.</li>'; } }).catch(function(){}); }catch(e){} }
+  }
+  function abrir(){
+    var ov = document.getElementById('modAbrir');
+    if (!ov){ ov = document.createElement('div'); ov.className = 'overlay'; ov.id = 'modAbrir'; ov.hidden = true; ov.style.zIndex = '9999';
+      ov.innerHTML = '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="abrtit"><h3 id="abrtit">¿Abrir la app?</h3><p style="margin:0 0 14px;line-height:1.5">Vas a salir de esta página para abrir <b>Team Greco</b> como app en tu celular.</p><div class="grow"><button type="button" class="btn" id="abrno" style="margin-left:auto">Cancelar</button><button type="button" class="btn pri" id="abrsi">Sí, abrir</button></div></div>';
+      document.body.appendChild(ov);
+      ov.addEventListener('click', function(e){ if (e.target === ov) ov.hidden = true; });
+      document.getElementById('abrno').addEventListener('click', function(){ ov.hidden = true; });
+      document.getElementById('abrsi').addEventListener('click', function(){
+        ov.hidden = true;
+        if (/android/i.test(navigator.userAgent)){
+          var lost = false; function onv(){ if (document.visibilityState === 'hidden') lost = true; }
+          document.addEventListener('visibilitychange', onv);
+          try{ location.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;action=android.intent.action.VIEW;end'; }catch(e){}
+          setTimeout(function(){ document.removeEventListener('visibilitychange', onv); if (!lost) pasos(); }, 1800);
+        } else pasos();
+      }); }
+    ov.hidden = false;
   }
   function ocultar(){ document.querySelectorAll('[data-inst]').forEach(function(x){ x.hidden = true; }); }
   var INST = false, ICON_DL = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:7px"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>', ICON_OPEN = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:7px"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>';
@@ -5324,7 +5338,7 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
   try{ if (navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then(function(a){ if (a && a.length) relabel(true); }).catch(function(){}); }catch(e){}
   function mkBtn(){
     var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.setAttribute('data-inst', '1'); b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:7px"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Descargar app';
-    b.addEventListener('click', function(){ if (INST){ pasos(); return; } if (dp){ var p = dp; dp = null; p.prompt(); if (p.userChoice) p.userChoice.then(function(r){ if (r && r.outcome === 'accepted') ocultar(); }); } else pasos(); });
+    b.addEventListener('click', function(){ if (INST){ abrir(); return; } if (dp){ var p = dp; dp = null; p.prompt(); if (p.userChoice) p.userChoice.then(function(r){ if (r && r.outcome === 'accepted') ocultar(); }); } else pasos(); });
     if (INST) b.innerHTML = ICON_OPEN + 'Ingresar por app';
     return b;
   }
