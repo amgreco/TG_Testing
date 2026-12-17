@@ -29,5 +29,12 @@
    "purpose": "maskable"
   }
  ],
- "id": "./"
+ "id": "./",
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://amgreco.github.io/TG_Testing/manifest.webmanifest"
+  }
+ ],
+ "prefer_related_applications": false
 }

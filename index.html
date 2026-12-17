@@ -754,7 +754,7 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script type="application/json" id="seed">{
- "at": 1797536901180,
+ "at": 1797537603203,
  "cols": {
   "alumnos": [
    {
@@ -4495,7 +4495,14 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
     var loaded = false;
     try{
       var sv = JSON.parse(localStorage.getItem(KEY)||'null');
-      if (sv && sv.store && (!strict || sv.seedAt===seed.at || sv.dirty)){ store = sv.store; dirty = !!sv.dirty; loaded = true; }
+      if (sv && sv.store && (!strict || sv.seedAt===seed.at || Number(seed.at||0) < Number(sv.seedAt||0))){ store = sv.store; dirty = !!sv.dirty; loaded = true; }
+      else if (sv && sv.store){
+        /* index nuevo: los datos publicados pisan a los guardados en este navegador (se conservan solo los registros del alumno) */
+        var old = sv.store; fromSeed(seed); loaded = true; dirty = false;
+        var opl = old.planificaciones || {}, oal = old.alumnos || {};
+        Object.keys(store.planificaciones || {}).forEach(function(id){ var o = opl[id], n = store.planificaciones[id]; if (o && o.resultado && String(o.resultado).length > String(n.resultado||'').length){ n.resultado = o.resultado; dirty = true; } });
+        Object.keys(store.alumnos || {}).forEach(function(id){ var o = oal[id], n = store.alumnos[id]; if (o && o.prs && !n.prs){ n.prs = o.prs; dirty = true; } });
+      }
       /* Si quedan cambios locales sin publicar, igual se suman los ejercicios y fotos nuevos del index */
       if (loaded && strict && sv.seedAt!==seed.at){ ['ejercicios','galeria'].forEach(function(c){ store[c] = store[c]||{}; ((seed.cols||{})[c]||[]).forEach(function(d){ if (d && d.id && d.data && !store[c][d.id]) store[c][d.id] = d.data; }); }); }
     }catch(e){}
@@ -5280,6 +5287,7 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
     if (!seed || !seed.cols) seed = {at:0, cols:{alumnos:[], planificaciones:[], plantillas:[]}};
     try{ var r = await fetch('alumnos.json', {cache:'no-store'}); if (r.ok){ var j = await r.json(); if (j && j.cols && Number(j.at) > Number(seed.at||0)) seed = j; } }catch(e){}
     db = makeLocalDb(seed, true);
+    try{ if (!((seed.cols||{}).alumnos||[]).length) setTimeout(function(){ try{ toast('Esta copia no trae datos de alumnos. Descargá de nuevo la carpeta desde Opciones y subila a GitHub.'); }catch(e){} }, 2500); }catch(e){}
     $('#pubwarn').hidden = !db.isDirty(); db.onChange(function(d){ $('#pubwarn').hidden = !d; });
     var rol = load('rol'); subGal();
     if (rol==='coach') enterCoach();
@@ -5305,7 +5313,7 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
     var dg = document.getElementById('instdg'); if (!dg){ dg = document.createElement('p'); dg.id = 'instdg'; dg.style.cssText = 'font-size:12px;opacity:.7;margin:0 0 10px'; document.getElementById('instol').parentNode.insertBefore(dg, document.getElementById('instol').nextSibling); }
     dg.textContent = '';
     if (!ios){ var lk = document.querySelector('link[rel=manifest]'), mh = lk ? lk.getAttribute('href') : '', reg = 'serviceWorker' in navigator ? navigator.serviceWorker.getRegistration().catch(function(){ return null; }) : Promise.resolve(null);
-      reg.then(function(r){ dg.textContent = 'Diagnóstico: manifest ' + (mh && mh.indexOf('blob:') !== 0 ? 'ok' : 'NO encontrado') + ' · service worker ' + (r ? (r.active ? 'activo' : 'instalándose') : 'NO registrado') + ' · aviso del navegador ' + (dp ? 'recibido' : 'todavía no') + ' · ' + location.protocol + '//' + location.host + location.pathname; }); }
+      reg.then(function(r){ dg.textContent = 'Diagnóstico: manifest ' + (mh && mh.indexOf('blob:') !== 0 ? 'ok' : 'NO encontrado') + ' · service worker ' + (r ? (r.active ? 'activo' : 'instalándose') : 'NO registrado') + ' · aviso del navegador ' + (dp ? 'recibido' : 'todavía no') + ' · ' + location.protocol + '//' + location.host + location.pathname; if (!dp) dg.textContent += ' · Si ya instalaste la app antes, Chrome no la ofrece de nuevo: abrila desde su ícono en la pantalla de inicio.'; }); try{ if (navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then(function(a){ if (a && a.length){ var t = document.getElementById('insttit'); if (t) t.textContent = 'Team Greco ya está instalada'; document.getElementById('instol').innerHTML = '<li>Abrila desde el <b>ícono de Team Greco</b> en tu pantalla de inicio o en tus apps.</li>'; } }).catch(function(){}); }catch(e){} }
   }
   function crear(){
     var bar = document.querySelector('#appAlumno .hbar'); if (!bar || document.getElementById('btnInst')) return;
