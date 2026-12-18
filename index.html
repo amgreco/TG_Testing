@@ -216,7 +216,7 @@ header h1{font-size:26px;line-height:1.15;display:flex;align-items:center;gap:10
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:10px;font-weight:600;font-size:14px;z-index:70;max-width:calc(100vw - 32px)}
 .hello{font-size:30px;line-height:1.1}
 .hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.hrow .btn{margin-left:auto}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
 .ph{padding:28px 18px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center}
 .tabs{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--soft);border-radius:10px;align-self:flex-start;max-width:100%}
 .tab{border:0;background:transparent;padding:8px 16px;border-radius:7px;font-weight:600;color:var(--muted);display:flex;gap:8px;align-items:center;min-height:40px}
@@ -378,6 +378,15 @@ header h1{font-size:26px;line-height:1.15;display:flex;align-items:center;gap:10
 .colname{display:flex;align-items:center;gap:6px;min-width:0}
 .prbtn{border:1px solid var(--line);background:var(--bg);color:var(--accent);font-weight:700;font-size:12px;letter-spacing:.04em;height:26px;padding:0 9px;border-radius:8px;flex:0 0 auto;cursor:pointer}
 .prbtn:hover{border-color:var(--accent)}
+.cpc{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.cph{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.cphl{display:flex;flex-direction:column;gap:2px}.cpy{font-size:26px;line-height:1}.cpm{color:var(--muted);font-size:13px}
+.cphr{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:13px}.cpp{color:var(--muted)}.cptot{font-weight:700;font-size:16px;color:var(--fg)}
+.cpg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cpx{display:flex;flex-direction:column;gap:3px;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--surface)}
+.cpn{font-size:12px;color:var(--muted);font-weight:600}.cpv{font-size:20px;line-height:1.1;white-space:nowrap}.cpr{font-size:13px;color:var(--accent);font-weight:600}.cpd{font-size:12px;color:var(--muted)}
+.cpa{display:flex;gap:8px;margin-top:8px;justify-content:flex-end}
+
 .pen{border:0;background:transparent;color:var(--muted);font-size:16px;line-height:1;width:30px;height:30px;border-radius:8px;flex:0 0 auto}
 .pen:hover{background:var(--surface);color:var(--accent)}
 .colh b{font-family:var(--display);font-size:17px;overflow-wrap:anywhere;min-width:0}
@@ -607,7 +616,7 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
     <div class="hbar"><span class="who">Alumno</span><span class="pgst" id="pgst" hidden></span><button class="btn" type="button" data-exit>Salir</button></div>
   </header>
   <section class="panel">
-    <div class="hrow"><h2 class="hello" id="hello" hidden></h2><button class="btn" type="button" id="btnRendAl" hidden>Rendimiento</button></div>
+    <div class="hrow"><h2 class="hello" id="hello" hidden></h2><span class="hbtns"><button class="btn" type="button" id="btnCopaAl" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:7px"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 4"/><path d="M17 6h3a3 3 0 0 1-3 4"/></svg>Competencias</button><button class="btn" type="button" id="btnRendAl" hidden>Rendimiento</button></span></div>
     <div id="amsg" class="amsg" hidden></div>
     <div id="aprs" class="aprs" hidden></div>
     <div id="aplan"><div class="ph">Cargando tu planificación…</div></div>
@@ -668,6 +677,39 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
     <div id="rdlist" style="max-height:260px;overflow:auto"></div>
     </div>
     <div class="grow"><button type="button" class="btn" id="rdcan" style="margin-left:auto">Cerrar</button></div>
+  </div>
+</div>
+<div class="overlay" id="modCopa" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cptit" style="width:min(720px,100%)">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h3 id="cptit">Copa</h3><label class="lsmall" style="display:flex;align-items:center;gap:6px;margin:0;font-weight:600;white-space:nowrap"><input type="checkbox" id="cpon"> Visible para el alumno</label></div>
+    <p class="lead" style="margin:0">Marcas por competencia. La mejora, el porcentaje y los kg/peso se calculan solos contra el año anterior.</p>
+    <div id="cpchart"></div>
+    <div id="cpcards" style="display:flex;flex-direction:column;gap:12px;max-height:46vh;overflow:auto"></div>
+    <div class="cpbar" style="border:1px dashed var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px">
+      <div class="fld" style="margin:0"><label for="cpPaste">Agregar compe pegando el texto</label><textarea id="cpPaste" rows="4" spellcheck="false" placeholder="2022    81,9    Compe APL&#10;235    127,5    240    602,5&#10;(la mejora y los kg/peso se calculan solos; podés pegar varios años juntos)"></textarea></div>
+      <p class="gerr" id="cpperr" role="alert"></p>
+      <div class="grow"><button type="button" class="btn pri" id="cpAdd">Agregar compe</button></div>
+    </div>
+    <form id="fcopa" autocomplete="off">
+      <div class="fld"><label for="cpA">Año</label><input id="cpA" type="text" inputmode="numeric" maxlength="4" placeholder="2026" autocomplete="off"></div>
+      <div class="fld"><label for="cpW">Peso corporal (kg)</label><input id="cpW" type="text" inputmode="decimal" maxlength="6" autocomplete="off"></div>
+      <div class="fld"><label for="cpC">Competencia</label><input id="cpC" type="text" maxlength="40" placeholder="Compe AAP" autocomplete="off"></div>
+      <div class="fld"><label for="cpS">Sentadilla (kg)</label><input id="cpS" type="text" inputmode="decimal" maxlength="6" autocomplete="off"></div>
+      <div class="fld"><label for="cpB">Banco (kg)</label><input id="cpB" type="text" inputmode="decimal" maxlength="6" autocomplete="off"></div>
+      <div class="fld"><label for="cpD">Peso muerto (kg)</label><input id="cpD" type="text" inputmode="decimal" maxlength="6" autocomplete="off"></div>
+      <div class="fld"><label for="cpT">Total (opcional, si no, suma S+B+D)</label><input id="cpT" type="text" inputmode="decimal" maxlength="7" autocomplete="off"></div>
+      <div class="fld"><label for="cpP">Puntos (opcional)</label><input id="cpP" type="text" maxlength="10" autocomplete="off"></div>
+      <p class="gerr" id="cperr" role="alert"></p>
+      <div class="grow"><button type="submit" class="btn pri" id="cpok">Agregar competencia</button></div>
+    </form>
+    <div class="grow"><button type="button" class="btn" id="cpcan" style="margin-left:auto">Cerrar</button></div>
+  </div>
+</div>
+<div class="overlay" id="modCopaAl" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cpAtit" style="width:min(720px,100%)">
+    <h3 id="cpAtit">Mis competencias</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;max-height:72vh;overflow:auto"><div id="cpAchart"></div><div id="cpAcards" style="display:flex;flex-direction:column;gap:12px"></div></div>
+    <div class="grow"><button type="button" class="btn" id="cpAcan" style="margin-left:auto">Cerrar</button></div>
   </div>
 </div>
 <div class="overlay" id="modPR" hidden>
@@ -754,7 +796,7 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script type="application/json" id="seed">{
- "at": 1797539609949,
+ "at": 1797631113239,
  "cols": {
   "alumnos": [
    {
@@ -812,6 +854,105 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
      "avisoPago": false,
      "avisoPorVencer": false,
      "codigo": "291004",
+     "copaItems": [
+      {
+       "anio": "2019",
+       "bp": "70",
+       "comp": "Compe PowerLeague",
+       "dl": "170",
+       "id": "cx2019",
+       "peso": "78.2",
+       "pts": "",
+       "sq": "170",
+       "t": 1,
+       "total": ""
+      },
+      {
+       "anio": "2020",
+       "bp": "110",
+       "comp": "GYM RM",
+       "dl": "185",
+       "id": "cx2020",
+       "peso": "85.6",
+       "pts": "",
+       "sq": "185",
+       "t": 2,
+       "total": ""
+      },
+      {
+       "anio": "2021",
+       "bp": "117.5",
+       "comp": "Compe APL",
+       "dl": "210",
+       "id": "cx2021",
+       "peso": "82.4",
+       "pts": "",
+       "sq": "210",
+       "t": 3,
+       "total": ""
+      },
+      {
+       "anio": "2022",
+       "bp": "127.5",
+       "comp": "Compe APL",
+       "dl": "240",
+       "id": "cx2022",
+       "peso": "81.9",
+       "pts": "",
+       "sq": "235",
+       "t": 4,
+       "total": ""
+      },
+      {
+       "anio": "2023",
+       "bp": "140",
+       "comp": "Compe AAP",
+       "dl": "255",
+       "id": "cx2023",
+       "peso": "81.2",
+       "pts": "",
+       "sq": "242.5",
+       "t": 5,
+       "total": ""
+      },
+      {
+       "anio": "2024",
+       "bp": "142.5",
+       "comp": "Compe AAP",
+       "dl": "260",
+       "id": "cx2024",
+       "peso": "80.3",
+       "pts": "",
+       "sq": "242.5",
+       "t": 6,
+       "total": ""
+      },
+      {
+       "anio": "2025",
+       "bp": "142.5",
+       "comp": "Compe AAP",
+       "dl": "262.5",
+       "id": "cx2025",
+       "peso": "80.2",
+       "pts": "",
+       "sq": "250",
+       "t": 7,
+       "total": ""
+      },
+      {
+       "anio": "2026",
+       "bp": "145",
+       "comp": "Compe AAP",
+       "dl": "262.5",
+       "id": "cx2026",
+       "peso": "80.2",
+       "pts": "",
+       "sq": "260",
+       "t": 8,
+       "total": ""
+      }
+     ],
+     "copaVis": true,
      "creado": 1795367478923,
      "estadoMes": {
       "estado": "beca",
@@ -949,12 +1090,12 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
     "id": "ua1uhp6yizxwcmo4wiap",
     "data": {
      "avisoMonto": "$ 60.000",
-     "avisoPago": true,
+     "avisoPago": false,
      "avisoPorVencer": false,
      "codigo": "702516",
      "creado": 1795970282783,
      "estadoMes": {
-      "estado": "pendiente",
+      "estado": "al_dia",
       "mes": "2026-12"
      },
      "mensaje": "Bienvenida!!!, cualquier cosa me avisas.",
@@ -3491,7 +3632,7 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
   var COACH_PW = 'u534457';
   var $ = function(s){ return document.querySelector(s); };
   var lastHome = '', lastMus = '', perf = null, rec = null, hero = null, fotos = [], museo = [], medallas = [], trofeos = [], unsubG = null, db = null, unsubA = null, unsubP = null, unsubAl = null, unsubT = null, alumnos = [], planes = [], plantillas = [], ejercicios = [], unsubE = null, lastSig = '';
-  var rendSync = {}, rends = {}, rendOn = {}, rdAl = null, precios = {}, alsLoaded = false, pgsLoaded = false, syncing = false, pagos = [], unsubPg = null, pendingPg = null, pgDraft = {}, pendingBaja = null, pendingDel = null, toastT = null, dragId = null, editing = null, delArmed = false, tab = 'list';
+  var copaSync = {}, copas = {}, copaOn = {}, cpAl = null, cpEdit = null, rendSync = {}, rends = {}, rendOn = {}, rdAl = null, precios = {}, alsLoaded = false, pgsLoaded = false, syncing = false, pagos = [], unsubPg = null, pendingPg = null, pgDraft = {}, pendingBaja = null, pendingDel = null, toastT = null, dragId = null, editing = null, delArmed = false, tab = 'list';
 
   function norm(s){ return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim(); }
   function title(s){ return String(s||'').replace(/\s+/g,' ').trim(); }
@@ -3639,8 +3780,9 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
     }, function(){ err('#lerr','No se pudieron leer las planificaciones guardadas para reutilizar.'); });
     unsubPg = db.collection('pagos').onSnapshot(function(snap){
       precios = {}; snap.docs.forEach(function(d){ if (d.id.indexOf('precio_')===0){ var v = d.data()||{}; if (Number(v.precio)>0) precios[d.id.slice(7)] = Number(v.precio); } });
+      copas = {}; copaOn = {}; snap.docs.forEach(function(d){ if (d.id.indexOf('copa_')===0){ var cv = d.data()||{}; copas[d.id.slice(5)] = Array.isArray(cv.items) ? cv.items : []; if (cv.activo === true) copaOn[d.id.slice(5)] = true; } }); Object.keys(copaOn).forEach(function(id){ if (copaSync[id]) return; copaSync[id] = 1; try{ db.doc('alumnos/'+id).update({copaVis:true, copaItems: copas[id] || []}).catch(function(){ copaSync[id] = 0; }); }catch(e){ copaSync[id] = 0; } });
       rends = {}; rendOn = {}; snap.docs.forEach(function(d){ if (d.id.indexOf('rend_')===0){ var v = d.data()||{}; rends[d.id.slice(5)] = Array.isArray(v.items) ? v.items : []; if (v.activo === true) rendOn[d.id.slice(5)] = true; } }); Object.keys(rendOn).forEach(function(id){ if (rendSync[id]) return; rendSync[id] = 1; try{ db.doc('alumnos/'+id).update({rendVis:true, rendItems: rends[id] || []}).catch(function(){ rendSync[id] = 0; }); }catch(e){ rendSync[id] = 0; } });
-      pagos = snap.docs.filter(function(d){ return d.id.indexOf('precio_')!==0 && d.id.indexOf('rend_')!==0; }).map(function(d){ var v = d.data()||{}; return {id:d.id, alumnoId:v.alumnoId||'', mes:v.mes||'', monto:Number(v.monto)||0, metodo:v.metodo||'', fecha:Number(v.fecha)||0}; });
+      pagos = snap.docs.filter(function(d){ return d.id.indexOf('precio_')!==0 && d.id.indexOf('rend_')!==0 && d.id.indexOf('copa_')!==0; }).map(function(d){ var v = d.data()||{}; return {id:d.id, alumnoId:v.alumnoId||'', mes:v.mes||'', monto:Number(v.monto)||0, metodo:v.metodo||'', fecha:Number(v.fecha)||0}; });
       pgsLoaded = true; syncEstados(); renderBoard();
     }, function(){ err('#lerr','No se pudieron leer los pagos.'); });
   }
@@ -3847,7 +3989,8 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
     pen.addEventListener('click', function(){ openAlumno(a); });
     var prb = el('button','prbtn','PR'); prb.type = 'button'; prb.title = 'Récords personales'; prb.setAttribute('aria-label','Récords de '+a.nombre); prb.addEventListener('click', function(){ openPR(a); }); var pj = a.prs || {}; if (['sentadilla','bench','deadlift'].some(function(k){ return String(pj[k]||'').trim(); })){ prb.style.boxShadow = '0 0 0 2px var(--accent)'; prb.title = 'Récords personales (cargados)'; }
     var rbb = el('button','prbtn','R+'); rbb.type = 'button'; rbb.title = 'Rendimiento'; rbb.setAttribute('aria-label','Rendimiento de '+a.nombre); rbb.addEventListener('click', function(){ openRend(a); }); if (rendOn[a.id]){ rbb.title = 'Rendimiento (visible para el alumno)'; rbb.style.boxShadow = '0 0 0 2px var(--accent)'; }
-    nm.appendChild(pen); nm.appendChild(prb); nm.appendChild(rbb); h.appendChild(nm); h.appendChild(el('span','chip',String(mine.length))); col.appendChild(h);
+    var cpb = el('button','prbtn',''); cpb.type = 'button'; cpb.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 4"/><path d="M17 6h3a3 3 0 0 1-3 4"/></svg>'; cpb.title = 'Competencias'; cpb.setAttribute('aria-label','Competencias de '+a.nombre); cpb.addEventListener('click', function(){ openCopa(a); }); if (copaOn[a.id]){ cpb.title = 'Competencias (visible para el alumno)'; cpb.style.boxShadow = '0 0 0 2px var(--accent)'; }
+    nm.appendChild(pen); nm.appendChild(prb); nm.appendChild(rbb); nm.appendChild(cpb); h.appendChild(nm); h.appendChild(el('span','chip',String(mine.length))); col.appendChild(h);
     var meta = el('div','colmeta');
     var cd = el('span','cd',a.codigo); cd.setAttribute('aria-label','Código '+a.codigo.split('').join(' ')); meta.appendChild(cd);
     meta.appendChild(btn('Copiar', function(){ copyAlumno(a); }));
@@ -4213,6 +4356,115 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
     rdSave(rdItems().concat([it])); $('#rdK').value = ''; $('#rdP').value = ''; $('#rdS').value = ''; $('#rdR').value = ''; $('#rdN').value = ''; $('#rdE').focus();
   });
   document.addEventListener('keydown', function(e){ if (e.key==='Escape' && !$('#modRend').hidden) closeRend(); });
+
+  /* Copa: marcas de competencias por año (S/B/D/total), con mejora, porcentaje y relación kg/peso. Guarda en pagos/copa_<id> */
+  function cpNum(v){ var t = String(v == null ? '' : v).trim(); if (!t) return null; var n = Number(t.replace(',','.').replace(/[^0-9.\-]/g,'')); return isFinite(n) ? n : null; }
+  function cpFmt(n, d){ if (n == null) return '\u2013'; return (d != null ? n.toFixed(d) : String(Math.round(n*100)/100)).replace('.',','); }
+  function cpSig(n, suf){ if (n == null) return ''; var r = Math.round(n*100)/100; return (r > 0 ? '+' : '') + String(r).replace('.',',') + (suf||''); }
+  function cpVals(it){ var s = cpNum(it.sq), b = cpNum(it.bp), d = cpNum(it.dl), t = cpNum(it.total); if (t == null && s != null && b != null && d != null) t = s + b + d; return [s, b, d, t]; }
+  function renderCopa(box, items, acts){
+    box.textContent = ''; var L = (items || []).slice().sort(function(x, y){ return (Number(x.anio) - Number(y.anio)) || ((x.t||0) - (y.t||0)); });
+    if (!L.length){ box.appendChild(el('p','lsmall','Todav\u00eda no hay competencias cargadas.')); return; }
+    var prev = null, cards = [];
+    L.forEach(function(it){
+      var v = cpVals(it), peso = cpNum(it.peso), card = el('div','cpc'), head = el('div','cph');
+      var hl = el('div','cphl'); hl.appendChild(el('b','cpy',String(it.anio || '')));
+      var meta = [it.comp || '', it.pts ? it.pts + ' pts' : ''].filter(Boolean).join(' \u00b7 '); if (meta) hl.appendChild(el('span','cpm',meta));
+      var hr = el('div','cphr'); if (peso != null) hr.appendChild(el('span','cpp','Peso corporal ' + cpFmt(peso) + ' kg'));
+      if (v[3] != null){ var tt = el('span','cptot','Total ' + cpFmt(v[3]) + ' kg'); hr.appendChild(tt);
+        if (prev && prev[3] != null){ hr.appendChild(el('span','cpd', cpSig(v[3] - prev[3]) + ' kg' + (prev[3] > 0 ? ' \u00b7 ' + cpSig(Math.round((v[3] - prev[3]) / prev[3] * 100), '%') : ''))); } }
+      head.appendChild(hl); head.appendChild(hr); card.appendChild(head);
+      var wrap = el('div','cpg'), names = ['Sentadilla','Banco','Peso muerto'];
+      for (var i = 0; i < 3; i++){ var bx = el('div','cpx'); bx.appendChild(el('span','cpn',names[i])); bx.appendChild(el('b','cpv', v[i] == null ? '\u2013' : cpFmt(v[i])));
+        if (peso > 0 && v[i] != null) bx.appendChild(el('span','cpr', cpFmt(v[i] / peso, 2) + ' \u00d7 peso'));
+        if (prev && v[i] != null && prev[i] != null){ bx.appendChild(el('span','cpd', cpSig(v[i] - prev[i]) + ' kg' + (prev[i] > 0 ? ' \u00b7 ' + cpSig(Math.round((v[i] - prev[i]) / prev[i] * 100), '%') : ''))); }
+        wrap.appendChild(bx); }
+      card.appendChild(wrap);
+      if (acts){ var bar = el('div','cpa'); var be = el('button','prbtn','Editar'); be.type = 'button'; be.addEventListener('click', function(){ acts.edit(it); }); var bd = el('button','prbtn','Borrar'); bd.type = 'button'; var arm = 0, tm = null;
+        bd.addEventListener('click', function(){ if (!arm){ arm = 1; bd.textContent = '\u00bfSeguro?'; tm = setTimeout(function(){ arm = 0; bd.textContent = 'Borrar'; }, 3000); } else { clearTimeout(tm); acts.del(it); } });
+        bar.appendChild(be); bar.appendChild(bd); card.appendChild(bar); }
+      cards.push(card); prev = v;
+    });
+    cards.reverse().forEach(function(cd){ box.appendChild(cd); });
+  }
+
+  /* Gráfico de líneas de las competencias: eje horizontal = año, vertical = kg levantados / peso corporal */
+  function cpChart(box, items){
+    box.textContent = '';
+    var S = [{k:'sq', n:'Sentadilla', col:'var(--accent)', off:15}, {k:'bp', n:'Banco', col:'#d9822b', off:-9}, {k:'dl', n:'Peso muerto', col:'#2f9e6b', off:-9}], pts = [[],[],[]], yrs = {};
+    (items || []).forEach(function(it){ var peso = cpNum(it.peso), y = Number(it.anio); if (!(peso > 0) || !y) return; var any = false;
+      S.forEach(function(s, i){ var v = cpNum(it[s.k]); if (v != null){ pts[i].push({y:y, r:v/peso, kg:v}); any = true; } }); if (any) yrs[y] = 1; });
+    var Y = Object.keys(yrs).map(Number).sort(function(a, b){ return a - b; }); if (Y.length < 2) return;
+    pts.forEach(function(a){ a.sort(function(p, q){ return p.y - q.y; }); });
+    var all = []; pts.forEach(function(a){ a.forEach(function(p){ all.push(p.r); }); });
+    var mn = Math.min.apply(null, all), mx = Math.max.apply(null, all), pd = (mx - mn) * 0.12 || 0.2; mn = Math.max(0, mn - pd); mx += pd;
+    var NS = 'http://www.w3.org/2000/svg', W = 620, H = 260, pl = 44, pr = 22, pt = 18, pb = 28, y0 = Y[0], y1 = Y[Y.length-1];
+    function X(y){ return pl + (y - y0) / ((y1 - y0) || 1) * (W - pl - pr); } function YY(r){ return pt + (1 - (r - mn) / (mx - mn)) * (H - pt - pb); }
+    function node(n, at){ var e = document.createElementNS(NS, n); Object.keys(at).forEach(function(k){ e.setAttribute(k, at[k]); }); return e; }
+    var wrap = el('div',''); wrap.style.cssText = 'border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)';
+    var head = el('div',''); head.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;align-items:baseline;margin-bottom:4px';
+    head.appendChild(el('b','','Evoluci\u00f3n: kg levantados \u00f7 peso corporal'));
+    var lg = el('span','lsmall',''); lg.style.cssText = 'display:flex;gap:12px;flex-wrap:wrap';
+    S.forEach(function(s){ var i = el('span',''); i.style.cssText = 'display:inline-flex;align-items:center;gap:5px'; var d = el('i',''); d.style.cssText = 'width:10px;height:10px;border-radius:50%;background:'+s.col; i.appendChild(d); i.appendChild(document.createTextNode(s.n)); lg.appendChild(i); });
+    head.appendChild(lg); wrap.appendChild(head);
+    var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('role','img'); svg.setAttribute('aria-label','Evoluci\u00f3n por a\u00f1o de cada levantamiento contra el peso corporal'); svg.style.cssText = 'width:100%;height:auto;display:block';
+    [mn, (mn+mx)/2, mx].forEach(function(v){ svg.appendChild(node('line',{x1:pl,x2:W-pr,y1:YY(v),y2:YY(v),stroke:'var(--line)','stroke-width':1})); var t = node('text',{x:pl-6,y:YY(v)+4,'text-anchor':'end','font-size':11,fill:'var(--muted)'}); t.textContent = cpFmt(v, 2); svg.appendChild(t); });
+    Y.forEach(function(y){ var xx = X(y); svg.appendChild(node('line',{x1:xx,x2:xx,y1:pt,y2:H-pb,stroke:'var(--line)','stroke-width':1,'stroke-dasharray':'2 4'})); var t = node('text',{x:xx,y:H-8,'text-anchor': xx < pl + 18 ? 'start' : (xx > W - pr - 18 ? 'end' : 'middle'),'font-size':11,fill:'var(--muted)'}); t.textContent = String(y); svg.appendChild(t); });
+    S.forEach(function(s, i){ var a = pts[i]; if (!a.length) return;
+      if (a.length > 1) svg.appendChild(node('polyline',{points:a.map(function(p){ return X(p.y).toFixed(1)+','+YY(p.r).toFixed(1); }).join(' '), fill:'none', stroke:s.col, 'stroke-width':2.5, 'stroke-linejoin':'round', 'stroke-linecap':'round'}));
+      a.forEach(function(p, j){ var cx = X(p.y), cy = YY(p.r); var ci = node('circle',{cx:cx,cy:cy,r:4,fill:s.col,stroke:'var(--bg)','stroke-width':1.5}); var ti = document.createElementNS(NS,'title'); ti.textContent = s.n + ' ' + p.y + ': ' + cpFmt(p.kg) + ' kg \u00b7 ' + cpFmt(p.r, 2) + ' \u00d7 peso'; ci.appendChild(ti); svg.appendChild(ci);
+        if (a.length <= 9 || j === 0 || j === a.length - 1){ var an = cx < pl + 20 ? 'start' : (cx > W - pr - 20 ? 'end' : 'middle'); var lb = node('text',{x:cx,y:cy + s.off,'text-anchor':an,'font-size':10.5,'font-weight':700,fill:s.col}); lb.textContent = cpFmt(p.r, 2); svg.appendChild(lb); } }); });
+    wrap.appendChild(svg); box.appendChild(wrap);
+  }
+
+  /* Lee el formato pegado: "AÑO  PESO  COMPETENCIA" y debajo "SENTADILLA  BANCO  PESO MUERTO  TOTAL" (las demás líneas se ignoran) */
+  function cpParse(txt){
+    var lines = String(txt || '').replace(/\r/g,'').split('\n'), out = [], cur = null, H = /^\s*((?:19|20)\d{2})(?:[\s\t]+(\d+(?:[.,]\d+)?))?[\s\t]*(.*)$/;
+    lines.forEach(function(ln){
+      if (!ln.trim()) return;
+      var nums = ln.match(/\d+(?:[.,]\d+)?/g) || [];
+      var m = H.exec(ln);
+      if (m && !/%/.test(ln) && !(cur && !cur.sq && nums.length >= 3 && !/[A-Za-z]/.test(ln))){ cur = {anio:m[1], peso:m[2] ? String(cpNum(m[2])) : '', comp:(m[3] || '').trim().replace(/\s+/g,' '), sq:'', bp:'', dl:'', total:''}; out.push(cur); return; }
+      if (cur && !cur.sq && !/%/.test(ln) && nums.length >= 3){
+        var n = nums.map(function(x){ return cpNum(x); }); cur.sq = String(n[0]); cur.bp = String(n[1]); cur.dl = String(n[2]);
+        if (n.length >= 4 && Math.abs(n[3] - (n[0] + n[1] + n[2])) > 0.01) cur.total = String(n[3]); }
+    });
+    return out.filter(function(x){ return x.sq || x.bp || x.dl; });
+  }
+  $('#cpAdd').addEventListener('click', function(){
+    if (!cpAl || !db) return; var L = cpParse($('#cpPaste').value);
+    if (!L.length){ err('#cpperr','No pude leer el formato. Pegá el a\u00f1o, el peso y la competencia en una l\u00ednea, y abajo sentadilla, banco y peso muerto.'); return; }
+    err('#cpperr',''); var items = cpItems(), nuevos = 0, act = 0;
+    L.forEach(function(x, i){ var ex = items.filter(function(y){ return String(y.anio) === x.anio; })[0]; x.pts = ex ? (ex.pts || '') : ''; x.t = Date.now() + i;
+      if (ex){ x.id = ex.id; items = items.map(function(y){ return y.id === ex.id ? x : y; }); act++; } else { x.id = 'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)+i; items.push(x); nuevos++; } });
+    cpSave(items); $('#cpPaste').value = '';
+    toast(L.map(function(x){ return x.anio; }).join(', ') + (L.length > 1 ? ' agregadas' : (act ? ' actualizada' : ' agregada')));
+  });
+  function cpItems(){ return (cpAl && copas[cpAl.id]) ? copas[cpAl.id].slice() : []; }
+  function cpPub(on){ if (!cpAl || !db) return Promise.resolve(); return db.doc('alumnos/'+cpAl.id).update({copaVis:!!on, copaItems: on ? cpItems() : []}); }
+  function cpLista(){ cpChart($('#cpchart'), cpItems()); renderCopa($('#cpcards'), cpItems(), {edit: cpEditar, del: function(it){ cpSave(cpItems().filter(function(x){ return x.id !== it.id; })); }}); }
+  async function cpSave(items){ copas[cpAl.id] = items; cpLista(); try{ await db.doc('pagos/copa_'+cpAl.id).set({copa:true, alumnoId:cpAl.id, items:items, activo:!!copaOn[cpAl.id], actualizado:Date.now()}); }catch(e){ toast('No se pudo guardar.'); } if (copaOn[cpAl.id]){ try{ await cpPub(true); }catch(e){} } }
+  function cpLimpiar(){ cpEdit = null; ['#cpA','#cpW','#cpC','#cpS','#cpB','#cpD','#cpT','#cpP'].forEach(function(i){ $(i).value = ''; }); $('#cpok').textContent = 'Agregar competencia'; err('#cperr',''); }
+  function cpEditar(it){ cpEdit = it.id; $('#cpA').value = it.anio || ''; $('#cpW').value = it.peso || ''; $('#cpC').value = it.comp || ''; $('#cpS').value = it.sq || ''; $('#cpB').value = it.bp || ''; $('#cpD').value = it.dl || ''; $('#cpT').value = it.total || ''; $('#cpP').value = it.pts || ''; $('#cpok').textContent = 'Guardar cambios'; err('#cperr',''); $('#cpA').focus(); }
+  function openCopa(a){ cpAl = a; $('#cptit').textContent = 'Copa \u00b7 ' + a.nombre; $('#cpon').checked = !!copaOn[a.id]; cpLimpiar(); cpLista(); $('#modCopa').hidden = false; $('#cpA').focus(); }
+  function closeCopa(){ $('#modCopa').hidden = true; cpAl = null; }
+  $('#cpcan').addEventListener('click', closeCopa);
+  $('#modCopa').addEventListener('click', function(e){ if (e.target === $('#modCopa')) closeCopa(); });
+  document.addEventListener('keydown', function(e){ if (e.key==='Escape' && !$('#modCopa').hidden) closeCopa(); });
+  $('#cpon').addEventListener('change', async function(){
+    if (!cpAl || !db) return; var on = this.checked; if (on) copaOn[cpAl.id] = true; else delete copaOn[cpAl.id]; renderBoard();
+    try{ await db.doc('pagos/copa_'+cpAl.id).set({copa:true, alumnoId:cpAl.id, items:cpItems(), activo:on, actualizado:Date.now()}); await cpPub(on); toast(on ? 'El alumno ya ve su Copa' : 'Copa oculta para el alumno'); }catch(e){ toast('No se pudo guardar.'); }
+  });
+  $('#fcopa').addEventListener('submit', function(e){
+    e.preventDefault(); if (!cpAl || !db) return;
+    function n(id){ var x = cpNum($(id).value); return x == null ? '' : String(x); }
+    var anio = String($('#cpA').value).replace(/\D/g,'').slice(0,4);
+    if (anio.length !== 4){ err('#cperr','Poné el a\u00f1o (4 n\u00fameros).'); return; }
+    var it = {id: cpEdit || 'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5), anio:anio, peso:n('#cpW'), comp:$('#cpC').value.trim().replace(/\s+/g,' '), sq:n('#cpS'), bp:n('#cpB'), dl:n('#cpD'), total:n('#cpT'), pts:$('#cpP').value.trim(), t:Date.now()};
+    if (!it.sq && !it.bp && !it.dl && !it.total){ err('#cperr','Cargá al menos una marca.'); return; }
+    var items = cpItems(); if (cpEdit){ items = items.map(function(x){ return x.id === cpEdit ? it : x; }); } else items.push(it);
+    cpSave(items); cpLimpiar(); $('#cpA').focus();
+  });
   function openPR(a){ prAl = a; var p = a.prs || {}; $('#prtit').textContent = 'PR · ' + a.nombre; $('#prS').value = p.sentadilla || ''; $('#prB').value = p.bench || ''; $('#prD').value = p.deadlift || ''; $('#modPR').hidden = false; $('#prS').focus(); }
   function closePR(){ $('#modPR').hidden = true; prAl = null; }
   $('#prcan').addEventListener('click', closePR);
@@ -4933,8 +5185,8 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
     var box = $('#aplan');
     if (!db){ box.textContent=''; box.appendChild(el('div','ph','No se pudo conectar con tu planificación. Abrí el artefacto con tu sesión de Claude iniciada.')); return; }
     if (unsubAl){ unsubAl(); unsubAl=null; }
-    alIdAct = a.id; rendAl = {vis:false, items:[]}; $('#btnRendAl').hidden = true; misPlanes = []; abierta = null; msgAl = ''; prsAl = {}; avisoVisto = false; subEj(); $('#pgst').hidden = true;
-    db.doc('alumnos/'+a.id).get().then(function(sn){ var v = sn.exists ? (sn.data()||{}) : null; if (!v || Number(v.baja)) gateReset(v ? 'Tu cuenta está dada de baja. Hablá con tu coach si querés volver a entrenar.' : ''); else { setEstadoAlumno(v); msgAl = String(v.mensaje||'').trim(); prsAl = (v.prs && typeof v.prs==='object') ? v.prs : {}; rendAl = {vis: v.rendVis === true, items: Array.isArray(v.rendItems) ? v.rendItems : []}; renderAlumno(); if ((v.avisoPago || v.avisoPorVencer) && !avisoVisto){ avisoVisto = true; avisoPagoTexto(v); $('#modPago').hidden = false; $('#pagoOk').focus(); } } }).catch(function(){});
+    alIdAct = a.id; rendAl = {vis:false, items:[]}; copaAl = {vis:false, items:[]}; $('#btnRendAl').hidden = true; $('#btnCopaAl').hidden = true; misPlanes = []; abierta = null; msgAl = ''; prsAl = {}; avisoVisto = false; subEj(); $('#pgst').hidden = true;
+    db.doc('alumnos/'+a.id).get().then(function(sn){ var v = sn.exists ? (sn.data()||{}) : null; if (!v || Number(v.baja)) gateReset(v ? 'Tu cuenta está dada de baja. Hablá con tu coach si querés volver a entrenar.' : ''); else { setEstadoAlumno(v); msgAl = String(v.mensaje||'').trim(); prsAl = (v.prs && typeof v.prs==='object') ? v.prs : {}; rendAl = {vis: v.rendVis === true, items: Array.isArray(v.rendItems) ? v.rendItems : []}; copaAl = {vis: v.copaVis === true, items: Array.isArray(v.copaItems) ? v.copaItems : []}; renderAlumno(); if ((v.avisoPago || v.avisoPorVencer) && !avisoVisto){ avisoVisto = true; avisoPagoTexto(v); $('#modPago').hidden = false; $('#pagoOk').focus(); } } }).catch(function(){});
     unsubAl = db.collection('planificaciones').where('alumnoId','==',a.id).onSnapshot(function(snap){
       misPlanes = snap.docs.map(function(d){
         var v = d.data()||{};
@@ -4943,6 +5195,9 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
       renderAlumno();
     }, function(){ box.textContent=''; box.appendChild(el('div','ph','No se pudo leer tu planificación.')); });
   }
+  $('#btnCopaAl').addEventListener('click', function(){ cpChart($('#cpAchart'), copaAl.items); renderCopa($('#cpAcards'), copaAl.items); $('#modCopaAl').hidden = false; });
+  $('#cpAcan').addEventListener('click', function(){ $('#modCopaAl').hidden = true; });
+  $('#modCopaAl').addEventListener('click', function(e){ if (e.target === $('#modCopaAl')) $('#modCopaAl').hidden = true; });
   $('#btnRendAl').addEventListener('click', function(){ var al = {id: alIdAct}; renderCharts($('#rdAcharts'), al, misPlanes, rendAl.items); $('#modRendAl').hidden = false; });
   $('#rdAcan').addEventListener('click', function(){ $('#modRendAl').hidden = true; });
   $('#modRendAl').addEventListener('click', function(e){ if (e.target === $('#modRendAl')) $('#modRendAl').hidden = true; });
@@ -4956,7 +5211,7 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
       $('#pagotxt').textContent = 'Hola ' + nom + ', ¿cómo estás? Te recordamos que el 10 de cada mes es el último día de pago' + (monto ? ' por un total de ' + monto : '') + '. Si necesitás coordinar el pago, avisame y lo vemos. ¡Gracias!';
     }
   }
-  var alIdAct = '', rendAl = {vis:false, items:[]}, avisoVisto = false, prsAl = {}, helloTxt = '', msgAl = '', misPlanes = [], abierta = null, COACH_WA = '5491133955389';  /* número de WhatsApp del coach con código de país, sin + (ej: 5491112345678); vacío = el alumno elige el contacto */
+  var alIdAct = '', copaAl = {vis:false, items:[]}, rendAl = {vis:false, items:[]}, avisoVisto = false, prsAl = {}, helloTxt = '', msgAl = '', misPlanes = [], abierta = null, COACH_WA = '5491133955389';  /* número de WhatsApp del coach con código de país, sin + (ej: 5491112345678); vacío = el alumno elige el contacto */
   /* Copiar la planificación como texto (WhatsApp, bloc de notas) */
   function textoPlan(p, n){
     var out = ['Planificación Semana'+(fechaDe(p)?' - '+fmtDate(fechaDe(p)):''), ''];
@@ -4989,7 +5244,7 @@ html{color-scheme:light}body{margin:0}img{max-width:100%}
     var box = $('#aplan'); box.textContent = '';
     var p = abierta ? misPlanes.find(function(x){ return x.id===abierta; }) : null;
     if (abierta && !p) abierta = null;
-    $('#hello').hidden = !!p || !helloTxt; $('#btnRendAl').hidden = !!p || !rendAl.vis;
+    $('#hello').hidden = !!p || !helloTxt; $('#btnRendAl').hidden = !!p || !rendAl.vis; $('#btnCopaAl').hidden = !!p || !copaAl.vis;
     var am = $('#amsg'); am.textContent = '';
     if (msgAl && !p){ am.appendChild(el('b',null,'Mensaje de tu coach')); am.appendChild(el('p',null,msgAl)); am.hidden = false; } else am.hidden = true;
     var pr = $('#aprs'); pr.textContent = '';
